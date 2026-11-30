@@ -1,0 +1,29 @@
+rootProject.name = 'sentrix-module-grim'
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.PREFER_SETTINGS
+    repositories {
+        mavenCentral()
+        maven {
+            url = 'https://repo.papermc.io/repository/maven-public/'
+            name = 'papermc'
+        }
+        // GrimAC's official API (the bridge compiles against it, never bundles it)
+        maven {
+            url = 'https://repo.grim.ac/snapshots'
+            name = 'grimac'
+            content { includeGroup 'ac.grim.grimac' }
+        }
+        // The public Sentrix API (github.com/toprakeker/sentrix-api)
+        maven {
+            url = 'https://jitpack.io'
+            name = 'jitpack'
+            content { includeGroup 'com.github.toprakeker' }
+        }
+    }
+}
+
+// modules/grim: the bridge (Grim flags -> Sentrix suspicion score), also usable alone with the GrimAC plugin.
+// modules/grim-embedded: the bridge plus a converted GrimAC release (tools/grim-convert/convert.sh).
+include 'modules:grim'
+include 'modules:grim-embedded'

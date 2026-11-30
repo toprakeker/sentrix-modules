@@ -1,0 +1,6 @@
+build/
+.gradle/
+*.class
+grim/tools/grim-convert/cache/
+grim/tools/grim-convert/out/
+grim/modules/grim-embedded/payload/

@@ -1,0 +1,33 @@
+# GrimAC bridge. Grim flags become Sentrix suspicion points; when a player's score reaches the core threshold
+# (suspicion.threshold in the core config.yml) staff get an alert with Watch / Freeze / Modcheck / Invsee buttons.
+# Needs the GrimAC plugin; without it this module logs one line and does nothing. Restart to apply changes.
+
+# Players with this permission are ignored completely.
+exempt-permission: "grim.exempt"
+
+suspicion:
+  # Points added per accepted flag when the check has no entry in "weights".
+  default-weight: 1.0
+  # Per player and check: after one flag is reported, further flags of the same check are only counted
+  # (not reported) for this many seconds. Stops one noisy check from flooding the score and the history.
+  cooldown-seconds: 5
+  # Points per Grim check name (case-insensitive, "Name*" matches every check starting with Name).
+  # A weight of 0 (or less) ignores the check, same as listing it under "ignore".
+  weights:
+    Reach: 2.0
+    Velocity: 1.5
+    Timer: 1.5
+    "BadPackets*": 0.5
+  # Checks that never count.
+  ignore: []
+
+alert:
+  # INFO, WARNING or CRITICAL
+  severity: CRITICAL
+
+# Optional automation when the threshold is reached by a Grim flag. Both are off by default.
+auto:
+  # Run /modcheck <player> from the console (the mod check is built into the Sentrix core).
+  modcheck: false
+  # Run /decoy <player> from the console (only if a /decoy command exists).
+  decoy: false

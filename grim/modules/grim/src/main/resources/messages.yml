@@ -1,0 +1,15 @@
+# GrimAC bridge messages. MiniMessage format, <name> tags are placeholders, "" turns a message off.
+
+grim:
+  # Staff alert (plain text; the buttons are clickable in chat)
+  alert-title: "<player> keeps flagging GrimAC checks"
+  alert-score: "Suspicion score <score> (threshold <threshold>)"
+  alert-checks: "Recent Grim flags: <checks>"
+  button-watch: "Watch"
+  button-freeze: "Freeze"
+  button-modcheck: "Modcheck"
+  button-invsee: "Invsee"
+  button-watch-hover: "Spectate <player>"
+  button-freeze-hover: "Freeze <player>"
+  button-modcheck-hover: "Run a client mod check on <player>"
+  button-invsee-hover: "Open the inventory of <player>"

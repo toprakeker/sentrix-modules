@@ -1,0 +1,65 @@
+// Public Sentrix API (JitPack), see gradle.properties
+def sentrixApi = rootProject.property('sentrixApi')
+// Sentrix module "grim" with GrimAC embedded (GPL-3.0, see LICENSE / NOTICE.md in this folder).
+// The Grim part is not compiled here: tools/grim-convert/convert.sh converts an official GrimAC release jar and passes
+// it in with -PgrimPayload=<converted jar>. Without it the jar is built as "...-nopayload.jar" (bridge only).
+def payloadPath = findProperty('grimPayload')
+def payloadFile = payloadPath ? rootProject.file(payloadPath) : null
+if (payloadFile != null && !payloadFile.isFile()) {
+    throw new GradleException("grimPayload ${payloadFile} does not exist (run tools/grim-convert/convert.sh)")
+}
+def grimVersion = findProperty('grimVersion') ?: 'nopayload'
+
+dependencies {
+    compileOnly sentrixApi
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    // the bridge classes are bundled into this jar (see 'jar' below)
+    compileOnly project(':modules:grim')
+
+    testImplementation sentrixApi
+    testImplementation project(':modules:grim')
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'ac.grim.grimac:GrimAPI:1.6.0.13'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// GrimHost implements the 1.21.11 Plugin interface (getLifecycleManager, getPluginMeta); Grim itself needs Java 17+,
+// Paper 1.20.5+ runs on Java 21 anyway.
+tasks.named('compileJava') { options.release = 21 }
+
+tasks.named('processResources') {
+    inputs.property('version', project.version)
+    inputs.property('grimVersion', grimVersion)
+    filesMatching('module.yml') {
+        expand(version: project.version, grimVersion: grimVersion)
+    }
+}
+
+tasks.named('jar') {
+    def bridge = project(':modules:grim')
+    dependsOn bridge.tasks.named('classes')
+    from(bridge.sourceSets.main.output) {
+        exclude 'module.yml'
+        exclude 'dev/toprak/sentrix/grim/GrimModule.class'
+    }
+    from(projectDir) {
+        include 'LICENSE', 'NOTICE.md'
+        into 'META-INF/sentrix-grim'
+    }
+    if (payloadFile != null) {
+        inputs.file(payloadFile)
+        from(payloadFile) {
+            into 'grim'
+            rename { 'grimac-payload.jar' }
+        }
+        from(zipTree(payloadFile)) {
+            include 'META-INF/sentrix-grim/convert.properties'
+            eachFile { it.path = 'grim/convert.properties' }
+            includeEmptyDirs = false
+        }
+    }
+    archiveFileName = "sentrix-module-grim-embedded-${grimVersion}.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

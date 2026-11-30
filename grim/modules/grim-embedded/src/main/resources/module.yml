@@ -1,0 +1,6 @@
+name: grim
+main: dev.toprak.sentrix.grim.GrimEmbeddedModule
+version: '${version}+grimac-${grimVersion}'
+description: GrimAC anticheat embedded in Sentrix (GPL-3.0), flags feed the Sentrix suspicion score and staff alerts.
+api-version: 1
+depends: []

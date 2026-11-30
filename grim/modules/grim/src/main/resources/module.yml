@@ -1,0 +1,6 @@
+name: grim
+main: dev.toprak.sentrix.grim.GrimModule
+version: '${version}'
+description: Bridges GrimAC flags into the Sentrix suspicion score and staff alerts.
+api-version: 1
+depends: []

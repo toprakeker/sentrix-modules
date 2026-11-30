@@ -1,0 +1,27 @@
+// Public Sentrix API (JitPack), see gradle.properties
+def sentrixApi = rootProject.property('sentrixApi')
+dependencies {
+    compileOnly sentrixApi
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+    // GrimAC provides these classes at runtime (plugin GrimAC); never shade them.
+    compileOnly 'ac.grim.grimac:GrimAPI:1.6.0.13'
+
+    testImplementation sentrixApi
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('processResources') {
+    inputs.property('version', project.version)
+    filesMatching('module.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.named('jar') {
+    archiveFileName = "sentrix-module-grim-${project.version}.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
