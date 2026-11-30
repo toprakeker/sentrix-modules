@@ -1,7 +1,7 @@
 # Converted GrimAC releases
 
 Converter version 1 (rules R1-R6), Sentrix 0.1.2 (2.3.75-e457d55 and 2.3.75-f319e16 converted, verified and boot-tested
-again with Sentrix 0.1.3 on 2026-11-30), target Paper 1.21.11 (build 132), Java 21, tested 2026-11-30 on a
+again with Sentrix 0.1.3 and 0.1.4 on 2026-11-30; module version `<sentrix>+grimac-<grim>`), target Paper 1.21.11 (build 132), Java 21, tested 2026-11-30 on a
 Paper 1.21.11 test server. "verify" = `GrimConvert verify` against the 1.21.11 server jars; "boot" = `smoke-test.sh`
 (`/plugins` without GrimAC, `/grim version` + `/grim help`, Sentrix bridge attached, clean stop, no ERROR line);
 "bots" = `modules/grim-embedded/e2e/embedded-e2e.js`.

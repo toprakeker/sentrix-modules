@@ -23,8 +23,12 @@ Releases: https://github.com/toprakeker/sentrix-modules/releases
 
 | Release | GrimAC inside |
 |---|---|
-| [grim-2.3.75-f319e16](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-2.3.75-f319e16) | 2.3.75-f319e16, the newest GrimAC release |
-| [grim-2.3.75-e457d55](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-2.3.75-e457d55) | 2.3.75-e457d55 |
+| [grim-0.1.4-grimac-2.3.75-f319e16](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-f319e16) | 2.3.75-f319e16, the newest GrimAC release (built for Sentrix 0.1.4) |
+| [grim-0.1.4-grimac-2.3.75-e457d55](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-e457d55) | 2.3.75-e457d55 (built for Sentrix 0.1.4) |
+| [grim-2.3.75-f319e16](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-2.3.75-f319e16), [grim-2.3.75-e457d55](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-2.3.75-e457d55) | the same, built for Sentrix 0.1.3 (they also work on 0.1.4) |
+
+The 0.1.4 builds contain the same code; only the module version (`0.1.4+grimac-<grim version>`, shown by
+`/sentrix modules`) changed.
 
 ## Install
 

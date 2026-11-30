@@ -1,0 +1,24 @@
+rootProject.name = 'sentrix-module-antiesp'
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.PREFER_SETTINGS
+    repositories {
+        mavenCentral()
+        maven {
+            url = 'https://repo.papermc.io/repository/maven-public/'
+            name = 'papermc'
+        }
+        // PacketEvents API (the packetevents plugin provides it at runtime, never bundled)
+        maven {
+            url = 'https://repo.codemc.io/repository/maven-releases/'
+            name = 'codemc'
+            content { includeGroup 'com.github.retrooper' }
+        }
+        // The public Sentrix API (github.com/toprakeker/sentrix-api)
+        maven {
+            url = 'https://jitpack.io'
+            name = 'jitpack'
+            content { includeGroup 'com.github.toprakeker' }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+# Anti-ESP / anti-freecam. Each player only gets what they could see from where they really are, so freecam, ESP and
+# x-ray mods find nothing useful. Needs the packetevents plugin (2.14.0 or newer) on the server.
+# Apply changes with /sentrix antiesp reload (no restart needed).
+
+# The deep mask works in worlds of these types: NORMAL (overworld), NETHER, THE_END. Default overworld only: the
+# nether and the end have no blocks below Y 0, use Paper's anti-xray there.
+enabled-environments:
+  - NORMAL
+
+# World names that anti-ESP leaves alone completely (also no entity or container hiding).
+disabled-worlds: []
+
+# Players with this permission see everything as it is (default: ops only). Give it to staff.
+bypass-permission: sentrix.antiesp.bypass
+
+deep-mask:
+  enabled: true
+  # Players on the surface get every block below this Y replaced by mask-block (caves, ores, bases, all of it).
+  hide-below-y: 0
+  # A player whose feet are below this Y counts as underground and gets the real blocks around them.
+  # Must be at least hide-below-y + 8, so nobody reaches the masked layer before it is replaced.
+  reveal-below-y: 20
+  # Underground players get the real blocks within this many chunks around them; farther chunks stay masked
+  # (a freecam underground still sees only the area around the player). 0 = everything they have loaded.
+  reveal-radius-chunks: 8
+  # After a player comes back up (4 blocks above reveal-below-y), wait this many seconds before masking again,
+  # so walking in and out of a cave entrance does not re-send the chunks every time.
+  remask-delay-seconds: 3
+  # What the hidden layer looks like. Deepslate matches the vanilla overworld below Y 0.
+  mask-block: minecraft:deepslate
+  # Chunks re-sent per tick (all players together) when someone goes down or comes back up. The chunks next to the
+  # player are always re-sent at once; this limit spreads the rest. Higher = faster, more bandwidth in one go.
+  resend-chunks-per-tick: 16
+
+entities:
+  # Players and mobs below hide-below-y are not sent to players who get the masked layer there, and are sent
+  # again as soon as that player may see them.
+  enabled: true
+  # Entity types to hide ("*" = every type), for example [PLAYER, ZOMBIE, SKELETON].
+  types:
+    - "*"
+  # Hidden players stay in the tab list (otherwise the tab list would show who is underground).
+  keep-in-tab-list: true
+  # How often (ticks) entities that walked below the limit are re-checked. Spawns and teleports are instant.
+  check-interval-ticks: 5
+
+block-entities:
+  # Containers and spawners are only sent when the player is close to them or can see them (an ESP mod
+  # otherwise finds every chest in loaded chunks). A hidden one looks like the block around it (air or stone).
+  # Performance: the sight check walks through the blocks between the player's eyes and the container on the main
+  # thread, limited to max-ms-per-tick. Turn it off if a server with very many containers is short on tick time.
+  enabled: true
+  # Block names ("*" matches any text).
+  types:
+    - chest
+    - trapped_chest
+    - barrel
+    - "*shulker_box"
+    - spawner
+    - ender_chest
+  # Always shown within this many blocks (sight or not).
+  reveal-distance: 10
+  # Hidden ones farther away than this are not checked for sight (chests are not drawn that far anyway).
+  check-distance: 64
+  # Time budget for sight checks per tick, in milliseconds.
+  max-ms-per-tick: 1.0

@@ -1,0 +1,6 @@
+name: antivpn
+main: dev.toprak.sentrix.antivpn.AntiVpnModule
+version: '${version}'
+description: Flags or refuses players who connect through a VPN, proxy, hosting network or Tor.
+api-version: 1
+depends: []

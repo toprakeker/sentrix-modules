@@ -1,0 +1,123 @@
+# Anti-VPN module: checks the address of every player who joins and decides what to do when it belongs to a
+# Tor exit, a VPN / proxy network, or a hosting / datacenter network.
+#
+# By default everything is checked LOCALLY: lists are downloaded to plugins/Sentrix/modules/antivpn/lists/ and player
+# addresses never leave this server. Private, LAN, loopback and CGNAT (100.64.0.0/10) addresses are never checked or
+# blocked. Change this file and run /antivpn reload (or /sentrix antivpn reload).
+
+# What happens per category:
+#   allow = nothing (still written to the log)
+#   flag  = the player joins normally; staff get an alert and the player gets suspicion points
+#   kick  = the player cannot join and sees the kick message from messages.yml (it does not say why)
+# Defaults: Tor is kicked because the Tor list is exact (every address on it is a Tor exit right now) and Tor is almost
+# only used on Minecraft servers to dodge bans. VPN and datacenter lists also catch some normal players (school,
+# work or privacy VPNs, phone carriers that route through a hosting company), so they only flag.
+actions:
+  tor: kick
+  vpn: flag
+  datacenter: flag
+
+# Players with this permission are never kicked or flagged (server operators have it by default). Permissions are only
+# known after login, so a "kick" player joins for a moment and is kicked on the next tick (no join or leave line in
+# chat). Leave it empty ("") to give nobody a bypass.
+bypass-permission: "sentrix.antivpn.bypass"
+
+# true = refuse "kick" categories before the player joins at all. Then the bypass permission cannot be checked: only the
+# allow-list below and server operators (ops.json) get in.
+kick-before-join: false
+
+flag:
+  # Suspicion points per flagged join (the core alert threshold is 10 by default). 0 = no points, alert only.
+  suspicion-points:
+    tor: 3.0
+    vpn: 2.0
+    datacenter: 1.0
+  # Per player and category, at most one staff alert per this many minutes (rejoining does not spam staff).
+  alert-cooldown-minutes: 60
+  # Also alert staff when a connection was refused (kick).
+  alert-on-kick: true
+  # Put the player's address into staff alerts. Alerts are stored as Sentrix cases, so this keeps the address in the
+  # database too. When false, staff with sentrix.antivpn.ip can still see it with /antivpn check <player>.
+  show-ip-in-alerts: false
+  # INFO, WARNING or CRITICAL (refused connections are always INFO).
+  severity: WARNING
+
+lists:
+  # How often (minutes) the module looks whether a list is older than its refresh-hours and downloads it again.
+  # A failed download keeps the saved copy and is retried after 30 minutes; with no saved copy the list is empty.
+  check-every-minutes: 30
+  # Downloadable lists: one address or CIDR per line. category is tor, vpn or datacenter.
+  sources:
+    tor:
+      enabled: true
+      category: tor
+      # The Tor Project's list of current exit relays (public data).
+      urls:
+        - "https://check.torproject.org/torbulkexitlist"
+      refresh-hours: 3
+    x4bnet-vpn:
+      enabled: true
+      category: vpn
+      # Known VPN provider networks, X4BNet lists_vpn (MIT, built from IPLocate.io data, CC BY-SA 4.0).
+      urls:
+        - "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/vpn/ipv4.txt"
+        - "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/vpn/ipv6.txt"
+      refresh-hours: 24
+    x4bnet-datacenter:
+      enabled: true
+      category: datacenter
+      # Hosting and datacenter networks ("not a home connection"), X4BNet lists_vpn. Also contains the VPN list;
+      # VPN matches win because vpn is checked before datacenter.
+      urls:
+        - "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/datacenter/ipv4.txt"
+        - "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/datacenter/ipv6.txt"
+      refresh-hours: 24
+  # Your own addresses or CIDRs (IPv4 or IPv6) per category, checked before the downloaded lists.
+  # Example: vpn: ["203.0.113.0/24", "2001:db8::/32"]
+  custom:
+    tor: []
+    vpn: []
+    datacenter: []
+
+# Optional: match whole networks by AS number (for example a hosting company you keep seeing). Downloads the free
+# iptoasn.com database (public domain, about 11 MB, once a week) and keeps only the ranges of the AS numbers below.
+asn:
+  enabled: false
+  url: "https://iptoasn.com/data/ip2asn-combined.tsv.gz"
+  refresh-hours: 168
+  # AS numbers like "AS16509" or 16509.
+  tor: []
+  vpn: []
+  datacenter: []
+
+# Never kicked or flagged. Players: names or UUIDs. Addresses: IPs or CIDRs.
+# /antivpn allow adds entries to allowlist.yml instead, so this file is never rewritten.
+allow:
+  players: []
+  addresses: []
+
+# Third-party lookup services. OFF by default: turning one on SENDS THE ADDRESS OF EVERY JOINING PLAYER (not on a list
+# already) to that company. Only enable this if you are fine with that and your players' privacy rules allow it.
+# Answers are cached per address; a slow or failing service never blocks anyone (the player is let in).
+external:
+  # How long a login may wait for the services (milliseconds).
+  timeout-ms: 2500
+  # How long an answer is reused for the same address.
+  cache-hours: 24
+  proxycheck:
+    # proxycheck.io: works without a key (small daily quota); a free key from proxycheck.io raises it.
+    enabled: false
+    key: ""
+    max-per-minute: 30
+  ip-api:
+    # ip-api.com "proxy" and "hosting" fields. Without a key: free endpoint, plain HTTP (not encrypted),
+    # 45 lookups per minute, non-commercial use only. With a pro key: HTTPS endpoint.
+    enabled: false
+    key: ""
+    max-per-minute: 40
+
+log:
+  # Also log joins that matched nothing (normally only detections are logged).
+  clean-joins: false
+  # Append every logged decision (with address) to decisions.log in this folder (rotated at 5 MB).
+  file: true

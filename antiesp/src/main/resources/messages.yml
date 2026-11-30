@@ -1,0 +1,26 @@
+# Anti-ESP messages. MiniMessage format, <name> tags are placeholders, "" turns a message off.
+# Only the staff member who ran the command sees these.
+
+antiesp:
+  reloaded: "<green>Anti-ESP config reloaded.</green> <gray>(<warnings> warning(s) in the console)"
+  status:
+    inactive: "<red>Anti-ESP is off:</red> <gray><reason>"
+    header: "<gold>Anti-ESP status"
+    deep: "<gray>Blocks below Y <white><hide></white> look like <white><block></white> until a player is below Y <white><reveal></white>. Worlds: <white><worlds>"
+    deep-off: "<gray>Deep mask is turned off."
+    players: "<gray>Players: <white><surface></white> on the surface, <white><underground></white> underground, <white><bypass></white> with bypass"
+    chunks: "<gray>Chunks sent: <white><masked></white> masked, <white><real></white> real; re-sent <white><resent></white> (<white><skipped></white> not needed for other players), <white><queued></white> waiting; <white><dropped></white> updates dropped"
+    hidden: "<gray>Hidden now: <white><entities></white> entities, <white><blocks></white> containers; containers revealed <white><revealed></white>, sight checks <white><raycasts></white>"
+    cost: "<gray>Cost: <white><chunk></white> µs per chunk packet (network threads), <white><main></white> ms per tick on the main thread (slowest tick <white><peak></white> ms), <white><resend></white> µs per chunk re-send; errors <white><errors>"
+    player: "<gray><white><player></white>: <white><state></white> (Y <y>), <white><masked></white>/<chunks> chunks masked, <white><entities></white> entities and <white><blocks></white> containers hidden"
+    player-unknown: "<red><player> is not online."
+  state:
+    surface: "on the surface (masked)"
+    underground: "underground (real blocks)"
+    bypass: "bypass (sees everything)"
+    no-mask-world: "in a world without the deep mask"
+  reason:
+    packetevents-missing: "the packetevents plugin is not installed."
+    packetevents-disabled: "the packetevents plugin did not start."
+    packetevents-unusable: "this PacketEvents version could not be used, see the console."
+    starting: "starting up."

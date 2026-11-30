@@ -1,0 +1,60 @@
+# Anti-VPN module messages. MiniMessage format, <name> tags are placeholders, "" turns a message off.
+
+antivpn:
+  # Shown to a refused player. Keep it general: it should not tell people how they were detected.
+  kick: "<red>You cannot join this server from your current network.</red><newline><newline><gray>If you think this is a mistake, contact the server staff.</gray>"
+
+  category:
+    tor: "Tor"
+    vpn: "VPN or proxy"
+    datacenter: "hosting or datacenter"
+
+  # Staff alerts (plain text; the buttons are clickable in chat)
+  alert:
+    title-flagged: "<player> joined from a <category> address"
+    title-refused: "<player> was refused: <category> address"
+    network: "Matched: <source>"
+    address: "Address: <ip>"
+    button-check: "Check"
+    button-check-hover: "Show what the anti-VPN module knows about <player>"
+    button-allow: "Allow"
+    button-allow-hover: "Never kick or flag <player> again"
+
+  command:
+    help: "<gray>/antivpn check <player|ip> <dark_gray>-</dark_gray> status <dark_gray>-</dark_gray> allow <player|ip|cidr> <dark_gray>-</dark_gray> allow remove <entry> <dark_gray>-</dark_gray> allow list <dark_gray>-</dark_gray> reload <dark_gray>-</dark_gray> refresh</gray>"
+    check-usage: "<red>Usage: /antivpn check <player|ip></red>"
+    check-unknown: "<red><target> is not online and has not joined since the server started. Give an address instead.</red>"
+    check-header: "<gold>Anti-VPN check: <white><target></white></gold>"
+    check-address: "<gray>Address: <white><ip></white></gray>"
+    check-private: "<green>Private or LAN address: never checked or blocked.</green>"
+    check-detected: "<yellow>Network: <white><category></white> (matched <white><source></white>)</yellow>"
+    check-action: "<gray>Action for this category: <white><action></white></gray>"
+    check-allowed: "<green>On the allow-list (<allowed-by>), so nothing happens.</green>"
+    check-clean-local: "<green>No list matched.</green> <gray>(local lists only, third-party services are off)</gray>"
+    check-clean-services: "<green>No list matched and the services say it is clean.</green>"
+    check-clean-no-answer: "<green>No list matched.</green> <gray>(the services did not answer)</gray>"
+    check-last: "<gray>Last join <ago> ago: <white><outcome></white></gray>"
+    status-header: "<gold>Anti-VPN</gold> <gray>tor: <white><tor></white>, vpn: <white><vpn></white>, datacenter: <white><datacenter></white></gray>"
+    status-list: "<gray>- <white><name></white> (<category>): <white><ranges></white> ranges, updated <age></gray>"
+    status-list-off: "<dark_gray>- <name>: off</dark_gray>"
+    status-list-error: "<red>  last download failed: <error></red>"
+    status-custom: "<gray>Custom ranges: <white><ranges></white>, allow-list entries: <white><allow></white></gray>"
+    status-services-off: "<gray>Third-party services: <white>off</white> (addresses stay on this server)</gray>"
+    status-services: "<gray>Third-party services: <white><services></white>, cached answers: <white><cached></white></gray>"
+    status-counters: "<gray>Since start: <white><checked></white> joins checked, <white><flagged></white> flagged, <white><kicked></white> refused</gray>"
+    reloaded: "<green>Anti-VPN reloaded (<warnings> config warnings). Lists that are due are downloading in the background.</green>"
+    reload-warning: "<yellow>config.yml: <warning></yellow>"
+    refresh-started: "<gray>Downloading every enabled list...</gray>"
+    refresh-done: "<green>Lists downloaded: <ok>/<total>.</green> <gray>Failed ones keep their saved copy (see the console).</gray>"
+    allow-usage: "<red>Usage: /antivpn allow <player|uuid|ip|cidr>, /antivpn allow remove <entry>, /antivpn allow list</red>"
+    allow-invalid: "<red><entry> is not a player name, UUID, address or CIDR.</red>"
+    allow-added: "<green>Added <entry> to the allow-list.</green>"
+    allow-already: "<yellow><entry> is already on the allow-list.</yellow>"
+    allow-removed: "<green>Removed <entry> from the allow-list.</green>"
+    allow-not-listed: "<yellow><entry> is not on the allow-list.</yellow>"
+    allow-in-config: "<yellow><entry> is in config.yml (allow:); remove it there and run /antivpn reload.</yellow>"
+    allow-empty: "<gray>The allow-list is empty.</gray>"
+    allow-header: "<gold>Allow-list (<count>):</gold>"
+    allow-entry: "<gray>- <white><entry></white></gray>"
+    allow-entry-config: "<gray>- <white><entry></white> (config.yml)</gray>"
+    allow-save-failed: "<red>Could not save allowlist.yml: <error></red>"

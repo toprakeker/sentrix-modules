@@ -1,0 +1,6 @@
+name: antiesp
+main: dev.toprak.sentrix.antiesp.AntiEspModule
+version: '${version}'
+description: Hides what a player could not see from where they are (freecam, ESP, x-ray). Needs PacketEvents.
+api-version: 1
+depends: []

@@ -1,0 +1,55 @@
+// Standalone build of the Sentrix antiesp module: same sources and settings as in the Sentrix repository, compiled
+// against the public Sentrix API from JitPack. `./gradlew test build` -> build/libs/sentrix-module-antiesp-<version>.jar
+plugins {
+    id 'java-library'
+}
+
+group = 'dev.toprak.sentrix'
+version = property('moduleVersion')
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+// Paper 1.20.1 servers may run on Java 17: emit Java 17 bytecode. Tests run on 21.
+tasks.named('compileJava') { options.release = 17 }
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed'
+        showStandardStreams = false
+    }
+}
+
+dependencies {
+    compileOnly property('sentrixApi')
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+    // The packetevents plugin provides these classes at runtime; never shade them.
+    compileOnly 'com.github.retrooper:packetevents-spigot:2.14.0'
+
+    testImplementation property('sentrixApi')
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'com.github.retrooper:packetevents-api:2.14.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('processResources') {
+    inputs.property('version', project.version)
+    filesMatching('module.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.named('jar') {
+    archiveFileName = "sentrix-module-antiesp-${project.version}.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
