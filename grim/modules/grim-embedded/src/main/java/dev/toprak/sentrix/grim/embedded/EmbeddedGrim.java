@@ -84,18 +84,16 @@ public final class EmbeddedGrim {
         mirrorBStatsConfig(ctx);
         File payload = unpack(ctx, version);
 
+        String pluginYml = pluginYml(payload);
+        // Paper's plugin bytecode rewriting for Grim's api-version, as Paper does for the GrimAC plugin
+        PaperRewriter rewriter = PaperRewriter.forServer(pluginYml, ctx.logger());
+        ctx.logger().info("Grim classes go through Paper's plugin bytecode rewriting (api-version "
+                + rewriter.apiVersion() + "), like the GrimAC plugin.");
         ClassLoader module = EmbeddedGrim.class.getClassLoader();
         PayloadClassLoader loader = new PayloadClassLoader(payload, Bukkit.class.getClassLoader(), module,
-                ctx.plugin().getClass().getClassLoader(), Set.of(BRIDGE));
+                ctx.plugin().getClass().getClassLoader(), Set.of(BRIDGE), rewriter);
         GrimHost host = null;
         try {
-            String pluginYml;
-            try (InputStream in = loader.getResourceAsStream("META-INF/sentrix-grim/plugin.yml")) {
-                if (in == null) {
-                    throw new IllegalStateException("the payload has no META-INF/sentrix-grim/plugin.yml");
-                }
-                pluginYml = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            }
             Class<?> entry = Class.forName(entryName, true, loader);
             host = GrimHost.sentrixCreate(new GrimHost.Settings(ctx.plugin(), grimData, payload, loader, ctx.logger(),
                     pluginYml), entry);
@@ -113,6 +111,19 @@ public final class EmbeddedGrim {
             }
             loader.close();
             throw t instanceof Exception e ? e : new IllegalStateException(t);
+        }
+    }
+
+    /** Grim's original {@code plugin.yml} (moved to {@code META-INF/sentrix-grim/} by the converter). */
+    static String pluginYml(File payload) throws IOException {
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(payload)) {
+            java.util.zip.ZipEntry e = zip.getEntry("META-INF/sentrix-grim/plugin.yml");
+            if (e == null) {
+                throw new IllegalStateException("the payload has no META-INF/sentrix-grim/plugin.yml");
+            }
+            try (InputStream in = zip.getInputStream(e)) {
+                return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            }
         }
     }
 

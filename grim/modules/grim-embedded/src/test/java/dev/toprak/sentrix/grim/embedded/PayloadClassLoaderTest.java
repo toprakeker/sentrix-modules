@@ -45,7 +45,7 @@ class PayloadClassLoaderTest {
                 throw new ClassNotFoundException(name);
             }
         };
-        return new PayloadClassLoader(jar, ClassLoader.getPlatformClassLoader(), test, none, linked);
+        return new PayloadClassLoader(jar, ClassLoader.getPlatformClassLoader(), test, none, linked, ClassRewriter.NONE);
     }
 
     @Test

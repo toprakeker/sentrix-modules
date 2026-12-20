@@ -58,7 +58,7 @@ import java.util.zip.ZipOutputStream;
  */
 public class GrimConvert {
 
-    static final String CONVERTER_VERSION = "1";
+    static final String CONVERTER_VERSION = "2";
     static final String JAVA_PLUGIN = "org/bukkit/plugin/java/JavaPlugin";
     static final String HOST = "dev/toprak/sentrix/grim/embedded/host/GrimHost";
     static final String META_DIR = "META-INF/sentrix-grim/";
@@ -258,7 +258,7 @@ public class GrimConvert {
 
                 @Override
                 public void accept(java.lang.classfile.CodeBuilder cob, CodeElement coe) {
-                    if (coe instanceof NewObjectInstruction ni && ni.className().asInternalName().contains("/incendo/cloud/")) {
+                    if (coe instanceof NewObjectInstruction ni && isCloud(ni.className().asInternalName())) {
                         state = 1;
                         pendingNew = ni.className().asInternalName();
                         cob.with(coe);
@@ -397,13 +397,21 @@ public class GrimConvert {
         return out;
     }
 
+    /**
+     * Cloud (incendo) classes in Grim's jar: relocated to {@code ac/grim/grimac/shaded/incendo/cloud/} up to
+     * 2.3.75-62963a7 and to {@code ac/grim/grimac/shaded/cloud/} from 2.3.75-509db82 on.
+     */
+    static boolean isCloud(String internalName) {
+        return internalName.contains("/incendo/cloud/") || internalName.contains("/shaded/cloud/");
+    }
+
     static boolean usesCloudManagerCtor(ClassModel cm) {
         for (MethodModel m : cm.methods()) {
             CodeModel code = m.code().orElse(null);
             if (code == null) continue;
             for (CodeElement e : code) {
                 if (e instanceof InvokeInstruction ii && ii.name().equalsString("<init>")
-                        && ii.owner().asInternalName().contains("/incendo/cloud/")
+                        && isCloud(ii.owner().asInternalName())
                         && ii.type().stringValue().startsWith("(Lorg/bukkit/plugin/Plugin;")) {
                     return true;
                 }

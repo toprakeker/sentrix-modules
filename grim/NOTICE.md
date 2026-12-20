@@ -15,6 +15,8 @@ The jars `sentrix-module-grim-embedded-<grimversion>.jar` released from this fol
 
    | Module release (tag) | GrimAC release | GrimAC commit (corresponding source) | sha256 of the original GrimAC jar |
    |---|---|---|---|
+   | `grim-0.1.4-grimac-2.3.75-509db82` | 2.3.75-509db82 (`grimac-bukkit-2.3.75-509db82.jar`) | [509db8228f475b185881a7978fe093df2f1d7d9d](https://github.com/GrimAnticheat/Grim/tree/509db8228f475b185881a7978fe093df2f1d7d9d) | `142d215206d246be4fabbe2b95ab37d388ff24baf9293dd01c01e841f35fc5a2` |
+   | `grim-0.1.4-grimac-2.3.75-62963a7` | 2.3.75-62963a7 (`grimac-bukkit-2.3.75-62963a7.jar`) | [62963a79a02c3a355edcff2a72d58c5afaff216c](https://github.com/GrimAnticheat/Grim/tree/62963a79a02c3a355edcff2a72d58c5afaff216c) | `6ceb9745aa74bdbe687fc86798aecf436c565d0aacd830fcdd926cf6a35495cc` |
    | `grim-2.3.75-f319e16` | 2.3.75-f319e16 (`grimac-bukkit-2.3.75-f319e16.jar`) | [f319e165e100205989a442ad7c9f9fa10a504cb0](https://github.com/GrimAnticheat/Grim/tree/f319e165e100205989a442ad7c9f9fa10a504cb0) | `9d1f5b33ea0803793b3f75382c30dc6461fc12be29c97fa0a85c7bf9fb59c6a1` |
    | `grim-2.3.75-e457d55` | 2.3.75-e457d55 (`grimac-bukkit-2.3.75-e457d55.jar`) | [e457d556692333748f9d85a095b268287d81e244](https://github.com/GrimAnticheat/Grim/tree/e457d556692333748f9d85a095b268287d81e244) | `e148e9ebe72d200880e973e31129f82f84460634a1f03f79aea98d2af03149eb` |
 

@@ -14,8 +14,9 @@ separate GrimAC plugin.
 - If the GrimAC plugin is installed too, the built-in Grim stays off and the module only connects to the plugin (log
   line `The GrimAC plugin is installed ...`). Two Grims would check every player twice.
 
-Needs **Sentrix 0.1.3 or newer** and Java 21 (Paper 1.20.5 or newer). Grim itself supports what that Grim release
-supports. Tested on Paper 1.21.11.
+Needs **Sentrix 0.1.3 or newer** and Java 21. Grim itself supports what that Grim release supports. Boot-tested on
+Paper 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3 (1.20.x on Java 21), played with
+bots for 11 minutes on Paper 1.21.11.
 
 ## Download
 
@@ -23,12 +24,18 @@ Releases: https://github.com/toprakeker/sentrix-modules/releases
 
 | Release | GrimAC inside |
 |---|---|
-| [grim-0.1.4-grimac-2.3.75-f319e16](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-f319e16) | 2.3.75-f319e16, the newest GrimAC release (built for Sentrix 0.1.4) |
-| [grim-0.1.4-grimac-2.3.75-e457d55](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-e457d55) | 2.3.75-e457d55 (built for Sentrix 0.1.4) |
+| [grim-0.1.4-grimac-2.3.75-509db82](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-509db82) | 2.3.75-509db82, the newest GrimAC release (built for Sentrix 0.1.4, with the 1.21+ fix) |
+| [grim-0.1.4-grimac-2.3.75-62963a7](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-62963a7) | 2.3.75-62963a7 (built for Sentrix 0.1.4, with the 1.21+ fix) |
+| [grim-0.1.4-grimac-2.3.75-f319e16](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-f319e16) | 2.3.75-f319e16 (built for Sentrix 0.1.4, old loader) |
+| [grim-0.1.4-grimac-2.3.75-e457d55](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-0.1.4-grimac-2.3.75-e457d55) | 2.3.75-e457d55 (built for Sentrix 0.1.4, old loader) |
 | [grim-2.3.75-f319e16](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-2.3.75-f319e16), [grim-2.3.75-e457d55](https://github.com/toprakeker/sentrix-modules/releases/tag/grim-2.3.75-e457d55) | the same, built for Sentrix 0.1.3 (they also work on 0.1.4) |
 
-The 0.1.4 builds contain the same code; only the module version (`0.1.4+grimac-<grim version>`, shown by
-`/sentrix modules`) changed.
+**Use a build from 2026-12-20 or newer (509db82, 62963a7).** The older builds load Grim's classes without Paper's
+plugin bytecode rewriting, so on Paper 1.21 and newer Grim throws `IncompatibleClassChangeError: Found interface
+org.bukkit.inventory.InventoryView, but class was expected` over and over while players use inventories. The new
+builds run Paper's own rewriting (`UnsafeValues#processClass`) on every Grim class, like Paper does for the GrimAC
+plugin; the log shows `Grim classes go through Paper's plugin bytecode rewriting (api-version 1.13), like the GrimAC
+plugin.` The older releases stay up for reference.
 
 ## Install
 
